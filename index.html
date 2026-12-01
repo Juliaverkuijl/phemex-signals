@@ -179,6 +179,11 @@ function breakoutEntry(sym,d,last,frames,notional,lever){
  const [,candles,m]=frames[1];
  if(!(tick>0&&m.range>0&&last>0)||!(tier?.max>=lever))return;
  const round=(value,side)=>Number(((side>0?Math.ceil(value/tick-1e-8):Math.floor(value/tick+1e-8))*tick).toPrecision(12));
+ const [,fourHour,fourHourMetrics]=frames[2];
+ const closed4h=fourHour.at(-1);
+ const body4h=d*(closed4h.close-closed4h.open);
+ const threshold4h=Math.max(tick,.15*fourHourMetrics.range);
+ const context4h=body4h>=threshold4h?'meewerkend':body4h<=-threshold4h?'tegenrichting':'neutraal';
  const barriers=activeBarriers(frames,d,last,tick);
  const pivots=swings(candles,-d).filter(p=>p.i>=candles.length-40);
  for(let i=candles.length-1;i>=candles.length-8;i--){
@@ -191,25 +196,30 @@ function breakoutEntry(sym,d,last,frames,notional,lever){
   const buffer=Math.max(2*tick,.25*m.range);
   const distance=d*(last-price)/last;
   const maxDistance=Math.min(.025,1.5*m.range/last);
-  const after=frames[0][1].filter(c=>c.time>=bar.time+900);
+  const after=candles.slice(i+1);
   if(d*(last-price)<-buffer||candles.slice(i+1).some(c=>d*(c.close-price)<-buffer)||
    after.some(c=>d*((d===1?c.low:c.high)-price)<-buffer))continue;
-  const touches=after.filter(c=>d*((d===1?c.low:c.high)-price)<=buffer);
-  const reaction=touches.some(c=>d*(c.close-price)>=tick*.999&&d*(c.close-c.open)>0);
+  const wick=c=>d===1?c.low:c.high;
+  const touches=after.filter(c=>c.low<=price&&c.high>=price);
+  const reaction=touches.some(c=>d*(c.close-price)>=tick*.999);
+  const extreme=touches.reduce((value,c)=>d*(wick(c)-value)<0?wick(c):value,price);
   const brief='15m gesloten voorbij '+(d===1?'weerstand ':'steun ')+pivot.v+
-   ' · '+(reaction?'5m-reactie gezien':'wacht op terugtest');
-  const stop=round(price-d*(buffer+tick),-d);
+   ' · '+(reaction?'15m-terugtest bevestigd':'wacht op 15m-terugtest')+
+   ' · gesloten 4u-candle '+context4h;
+  const stop=round(extreme-d*Math.max(tick,.1*m.range),-d);
   const barrier=barriers.find(v=>d*(v-last)>0&&d*(v-price)>0);
   const target=round(barrier,-d);
   const risk=d*(price-stop),room=d*(target-price),cost=price*.0015;
   const rr=(room-cost)/(risk+cost);
   const acceptable=stop>0&&target>0&&risk>0&&room/price>=.003&&rr>=1.5&&
    risk/price+.005+tier.mmr/100<1/lever;
-  const waitReason=!acceptable?'Onvoldoende koersruimte of marge bij het doorbroken niveau.'
+  const waitReason=context4h==='tegenrichting'?'De laatst gesloten 4u-candle beweegt tegen het signaal in.'
+   :!reaction?'Wacht tot een gesloten 15m-candle het limietniveau raakt en aan de uitbraakzijde sluit.'
+   :!acceptable?'Onvoldoende koersruimte of marge bij het doorbroken niveau.'
    :distance<=0?'Koers op of voorbij het limietniveau.'
    :distance>maxDistance?'Koers te ver van het doorbroken niveau.'
-   :touches.length&&!reaction?'Terugtest bezig · wacht op een gesloten 5m-reactie.':'';
-  const rank=50+10*Number(reaction)+5*Number(trend(frames[2][2],d))+5*Number(trend(frames[3][2],d));
+   :'';
+  const rank=50+10*Number(reaction)+5*Number(context4h==='meewerkend')+5*Number(trend(frames[3][2],d));
   return {price:String(price),stop,target,rr,lever,notional,mmr:tier.mmr,sourceTf:'15m',
    score:rank,rank,reaction,planned:!reaction,wait:Boolean(waitReason),waitReason,brief,maxDistance,
    levels:[{v:price,label:'Instap'},{v:target,label:'Doel'},{v:stop,label:'Invalidatie'}]};
@@ -257,7 +267,7 @@ if(watchCheck){
  check.textContent=checks.join(' · ');
  entry.append(check);
 }
-const timing=document.createElement('small');timing.textContent=x.entry.reaction?'5m reactie en 15m richting bevestigen terugtest; limiet alleen bij nieuwe terugtest.':'Vooraf geplande zone; nog onbevestigd; wacht op 5m reactie en 15m richting.';if(x.entry.trigger&&!x.watch){timing.textContent='Trigger '+x.entry.trigger+' · limiet '+x.entry.price+' · '+(x.d===1?'Buy stop-limit':'Sell stop-limit');entry.append(timing);}else if(!x.watch){if(x.entry.planned)timing.textContent=x.d===1?'Geplande kooplimiet op steun onder de actuele koers.':'Geplande verkooplimiet op weerstand boven de actuele koers.';entry.append(timing);}if(!x.watch&&x.entry.target){const extra=document.createElement("small");extra.textContent="Koersruimte zonder hefboom "+(100*x.d*(x.entry.target-Number(x.entry.price))/Number(x.entry.price)).toFixed(2)+"% · Doel "+x.entry.target+" · Stop-loss "+x.entry.stop+" · R:R 1:"+x.entry.rr.toFixed(2);entry.append(extra);
+const timing=document.createElement('small');timing.textContent=x.entry.reaction?'15m-candle raakte het niveau en sloot aan de uitbraakzijde. Limiet geldt bij een nieuwe terugtest.':'Vooraf geplande zone; nog onbevestigd; wacht op een gesloten 15m-terugtest.';if(x.entry.trigger&&!x.watch){timing.textContent='Trigger '+x.entry.trigger+' · limiet '+x.entry.price+' · '+(x.d===1?'Buy stop-limit':'Sell stop-limit');entry.append(timing);}else if(!x.watch){if(x.entry.planned)timing.textContent=x.d===1?'Geplande kooplimiet op steun onder de actuele koers.':'Geplande verkooplimiet op weerstand boven de actuele koers.';entry.append(timing);}if(!x.watch&&x.entry.target){const extra=document.createElement("small");extra.textContent="Koersruimte zonder hefboom "+(100*x.d*(x.entry.target-Number(x.entry.price))/Number(x.entry.price)).toFixed(2)+"% · Doel "+x.entry.target+" · Stop-loss "+x.entry.stop+" · R:R 1:"+x.entry.rr.toFixed(2);entry.append(extra);
 const defensive=document.createElement('small');
 const plan=x.entry.defensive;
 defensive.textContent=plan
