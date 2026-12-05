@@ -1,11 +1,11 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><title>Phemex Signals v97</title><style>body{background:#0b1220;color:#eef3fa;font:15px system-ui;margin:0}main{max-width:600px;margin:auto;padding:16px}h1{font-size:24px}h2{font-size:18px}button,input{font:inherit;padding:12px;border-radius:10px;border:1px solid #344962;background:#17263a;color:white;box-sizing:border-box;width:100%}button{background:#2868c7;font-weight:700;margin:8px 0}small,p{color:#a8b7cc}article{background:#151f30;border-radius:12px;padding:12px;margin:8px 0}summary{cursor:pointer}.line{display:flex;justify-content:space-between;gap:8px}.long{color:#5ad4a4}.short{color:#ff9292}svg{width:100%;height:auto}progress{width:100%}.entry{margin:10px 0 6px;padding:9px 0;border-top:1px solid #344962}.entry button{width:auto;margin:0;padding:5px 9px;font-size:13px}.entry strong{font-size:18px}.entry small{display:block;margin-top:5px}</style><main><h1>Phemex Signals <small>v97</small></h1><p>15m-breakout en terugtest · controle op gesloten 4u-candle</p><label for="notional">Maximale positiewaarde in USDT (inclusief hefboom)</label><input id="notional" type="number" min="1" step="any" value="1000"><button id="scan">↻ Scan vernieuwen</button><small id="status">Nog niet gescand</small><progress id="progress" value="0" max="1"></progress><details id="push-panel"><summary>Scalp push · 50×</summary>
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><title>Phemex Signals v97.3</title><style>body{background:#0b1220;color:#eef3fa;font:15px system-ui;margin:0}main{max-width:600px;margin:auto;padding:16px}h1{font-size:24px}h2{font-size:18px}button,input{font:inherit;padding:12px;border-radius:10px;border:1px solid #344962;background:#17263a;color:white;box-sizing:border-box;width:100%}button{background:#2868c7;font-weight:700;margin:8px 0}small,p{color:#a8b7cc}article{background:#151f30;border-radius:12px;padding:12px;margin:8px 0}summary{cursor:pointer}.line{display:flex;justify-content:space-between;gap:8px}.long{color:#5ad4a4}.short{color:#ff9292}svg{width:100%;height:auto}progress{width:100%}.entry{margin:10px 0 6px;padding:9px 0;border-top:1px solid #344962}.entry button{width:auto;margin:0;padding:5px 9px;font-size:13px}.entry strong{font-size:18px}.entry small{display:block;margin-top:5px}#advice{background:#151f30;border:1px solid #344962;border-radius:12px;padding:14px;margin:12px 0}#advice strong{display:block;font-size:18px}#advice small{display:block;margin-top:5px}</style><main><h1>Phemex Signals <small>v97.3</small></h1><section id="advice" aria-label="Handelsadvies" aria-live="polite"><strong>Start de scan</strong><small>Vernieuw de scan voor actueel handelsadvies.</small></section><p>15m-breakout en terugtest · controle op gesloten 4u-candle</p><label for="notional">Maximale positiewaarde in USDT (inclusief hefboom)</label><input id="notional" type="number" min="1" step="any" value="1000"><button id="scan">↻ Scan vernieuwen</button><small id="status">Nog niet gescand</small><progress id="progress" value="0" max="1"></progress><details id="push-panel"><summary>Scalp push · 50×</summary>
 <p>Na activering controleert de server vier uur lang alle geschikte USDT-perpetuals. Maximaal één melding per contract en richting.</p>
 <p id="push-order" hidden></p>
 <label for="push-code">Persoonlijke activeringscode</label><input id="push-code" type="password" autocomplete="off">
 <label for="push-cost">Jouw Cost in USDT</label><input id="push-cost" type="number" inputmode="decimal" step="any" placeholder="Vul zelf je bedrag in"><button type="button" data-push="start">Push activeren</button>
 <button type="button" data-push="test">Testmelding</button>
 <button type="button" data-push="stop">Bewaking stoppen</button>
-<p id="push-status" role="status"></p></details><details id="errorsBox" hidden><summary>Scanproblemen</summary><pre id="errorsList" style="white-space:pre-wrap;font-size:12px"></pre></details><details><summary>Filterdiagnose</summary><pre id="diag" style="white-space:pre-wrap"></pre></details><small id="monitor" style="display:block;margin:8px 0">Automatische bewaking start na de scan.</small><h2 class="long">▲ LONG-limietorders</h2><div id="long">—</div><h2 class="short">▼ SHORT-limietorders</h2><div id="short">—</div><details open><summary id="watchSummary">In bewaking</summary><div id="watchList">Start een scan om setups te zien.</div></details><details><summary>Historische test voor terugtestlimieten (v97)</summary><label>Contract</label><input id="btSym" value="NEARUSDT"><label>Startdatum (UTC)</label><input id="btDate" type="date" value="2026-11-25"><label>Testduur</label><select id="btDays"><option value="1">1 dag</option><option value="90">90 dagen</option></select><label><input id="btFib" type="checkbox" checked style="width:auto"> Fibonacci meenemen</label><button id="btRun">Test periode</button><pre id="btOut" style="white-space:pre-wrap;font-size:12px"></pre></details><details><summary>Verbinding</summary><label>Phemex API-worker</label><input id="proxy" type="url"><button id="save">Opslaan</button></details><p><small>Alleen USDT-perpetuals met publiek contractmaximum ≥20x. Indicatieve limietprijzen op basis van technische niveaus. Geen automatische orders. Hefboomgrens is indicatief, geen bevestigde liquidatieprijs. Technische signalen zijn geen winstgarantie. Score is een heuristiek, geen winstkans. Nieuwe selectiecriteria nog niet historisch gevalideerd. Limietorders zijn voorwaardelijke terugtestvoorstellen, geen directe marktorders. Filterdiagnose telt zowel instapzones als richting/timeframe-combinaties; redenen kunnen overlappen. V94-drempels zijn experimenteel en niet historisch gevalideerd.</small></p></main><script>const API='https://api.phemex.com',el=id=>document.getElementById(id);let proxy=localStorage.getItem('phemex_proxy_v3')||'https://phemex-signals-api.keukenkast22.workers.dev';el('proxy').value=proxy;el('save').onclick=()=>{const v=el('proxy').value.trim();if(v&&!/^https:\/\/[a-z0-9.-]+\/?$/i.test(v))return;proxy=v;localStorage.setItem('phemex_proxy_v3',v);};
+<p id="push-status" role="status"></p></details><details id="errorsBox" hidden><summary>Scanproblemen</summary><pre id="errorsList" style="white-space:pre-wrap;font-size:12px"></pre></details><details><summary>Filterdiagnose</summary><pre id="diag" style="white-space:pre-wrap"></pre></details><small id="monitor" style="display:block;margin:8px 0">Automatische bewaking start na de scan.</small><h2 class="long">▲ LONG-limietorders</h2><div id="long">—</div><h2 class="short">▼ SHORT-limietorders</h2><div id="short">—</div><details open><summary id="watchSummary">In bewaking</summary><div id="watchList">Start een scan om setups te zien.</div></details><details><summary>Historische test voor terugtestlimieten (v97.3)</summary><label>Contract</label><input id="btSym" value="NEARUSDT"><label>Startdatum (UTC)</label><input id="btDate" type="date" value="2026-11-25"><label>Testduur</label><select id="btDays"><option value="1">1 dag</option><option value="90">90 dagen</option></select><label><input id="btFib" type="checkbox" checked style="width:auto"> Fibonacci meenemen</label><button id="btRun">Test periode</button><pre id="btOut" style="white-space:pre-wrap;font-size:12px"></pre></details><details><summary>Verbinding</summary><label>Phemex API-worker</label><input id="proxy" type="url"><button id="save">Opslaan</button></details><p><small>Alleen USDT-perpetuals met publiek contractmaximum ≥20x. Indicatieve limietprijzen op basis van technische niveaus. Geen automatische orders. Hefboomgrens is indicatief, geen bevestigde liquidatieprijs. Technische signalen zijn geen winstgarantie. Score is een heuristiek, geen winstkans. Nieuwe selectiecriteria nog niet historisch gevalideerd. Limietorders zijn voorwaardelijke terugtestvoorstellen, geen directe marktorders. Filterdiagnose telt zowel instapzones als richting/timeframe-combinaties; redenen kunnen overlappen. V94-drempels zijn experimenteel en niet historisch gevalideerd.</small></p></main><script>const API='https://api.phemex.com',el=id=>document.getElementById(id);let proxy=localStorage.getItem('phemex_proxy_v3')||'https://phemex-signals-api.keukenkast22.workers.dev';el('proxy').value=proxy;el('save').onclick=()=>{const v=el('proxy').value.trim();if(v&&!/^https:\/\/[a-z0-9.-]+\/?$/i.test(v))return;proxy=v;localStorage.setItem('phemex_proxy_v3',v);};
 function avg(a){return a.reduce((x,y)=>x+y,0)/a.length}function ema(a,n){let k=2/(n+1),v=avg(a.slice(0,n));return a.slice(n).reduce((p,x)=>x*k+p*(1-k),v)}
 function rsi(a,n=14){if(a.length<n+1)return NaN;let gains=0,losses=0;for(let i=1;i<=n;i++){let d=a[i]-a[i-1];gains+=Math.max(0,d);losses+=Math.max(0,-d)}let g=gains/n,l=losses/n;for(let i=n+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(n-1)+Math.max(0,d))/n;l=(l*(n-1)+Math.max(0,-d))/n}return l===0?100:100-100/(1+g/l)}
 function atr(c,n=14){let t=[];for(let i=1;i<c.length;i++)t.push(Math.max(c[i].high-c[i].low,Math.abs(c[i].high-c[i-1].close),Math.abs(c[i].low-c[i-1].close)));return avg(t.slice(-n))}
@@ -111,14 +111,24 @@ function activePerpetuals(data){
   return [...new Set([...v2,...old].filter(listed).map(p=>p.symbol))].sort();
 }
 
-async function frame(sym,res){const to=Math.floor(Date.now()/1000/res)*res;const j=await getJson(API+'/exchange/public/md/v2/kline/list?symbol='+encodeURIComponent(sym)+'&resolution='+res+'&from='+(to-200*res)+'&to='+to);const now=Date.now()/1000;const c=parseCandles(j).filter(x=>x.time+res<=now-2);if(c.length<70||now-c.at(-1).time-res>res+120)throw Error('Verouderde candles');return c;}
+async function frame(sym,res,label,min=70){
+ try{
+  const now=Date.now()/1000;
+  const to=Math.floor(now/res)*res;
+  const url=API+'/exchange/public/md/v2/kline/list?symbol='+encodeURIComponent(sym)+'&resolution='+res+'&from='+(to-200*res)+'&to='+to;
+  const candles=parseCandles(await getJson(url),1).filter(x=>x.time+res<=now-2);
+  if(candles.length<min)throw Error(candles.length+' van '+min+' benodigde gesloten candles');
+  if(now-candles.at(-1).time-res>res+120)throw Error('Verouderde candles');
+  return candles;
+ }catch(error){throw Error(label+': '+error.message);}
+}
 function metrics(c){const a=c.map(x=>x.close),last=a.at(-1),e=ema(a,20),slow=ema(a,50),slope=e-ema(a.slice(0,-4),20),range=atr(c),r=rsi(a),vol=avg(c.slice(-21,-1).map(x=>x.volume)),ratio=vol>0?c.at(-1).volume/vol:0;return {last,e,slow,slope,range,r,ratio,hi:Math.max(...c.slice(-21,-1).map(x=>x.high)),lo:Math.min(...c.slice(-21,-1).map(x=>x.low)),mom:last-a.at(-5)};}
 function trend(m,d){return d*(m.e-m.slow)>0&&d*(m.last-m.e)>0&&d*m.slope>0;}
 const diagnostics={};
 function hit(k){if(!running)return;diagnostics[k]=(diagnostics[k]||0)+1;el('diag').textContent=Object.entries(diagnostics).map(([k,v])=>k+': '+v).join('\n');}
 function swings(cs,d){const f=k=>d===1?k.low:k.high;return cs.map((k,i)=>({i,v:f(k)})).filter(({i,v})=>i>=2&&i<cs.length-2&&cs.slice(i-2,i+3).every(k=>d*(f(k)-v)>=0));}
 function assess(m,h,day,other,d,c,frames){
- hit('Beoordeelde richtingen'); if(!(h.range>0&&day.range>0))return null;
+ hit('Beoordeelde richtingen'); if(!(h.range>0))return null;
  return {score:0,ratio:m.ratio,r:m.r,reason:'Geplande structurele terugtest'};
 }
 // Confirmed directional swing pairs only; no future candles.
@@ -173,6 +183,8 @@ function activeBarriers(frames,d,last,tick){
   })
   .map(p=>p.v)).sort((a,b)=>d*(a-b));
 }
+const ROUND_TRIP_COST_RATE = 0.0015;
+
 function breakoutEntry(sym,d,last,frames,notional,lever){
  const contract=contractLimit(sym),tick=contract?.tick;
  const tier=riskTierFor(contract,notional);
@@ -218,19 +230,22 @@ function breakoutEntry(sym,d,last,frames,notional,lever){
   const stop=round(extreme-d*Math.max(tick,.1*m.range),-d);
   const barrier=barriers.find(v=>d*(v-last)>0&&d*(v-price)>0);
   const target=round(barrier,-d);
-  const risk=d*(price-stop),room=d*(target-price),cost=price*.0015;
+  const risk=d*(price-stop),room=d*(target-price),cost=price*ROUND_TRIP_COST_RATE;
+  const grossRR=room/risk;
+  const stopTooTight=risk>0&&risk<=cost;
   const rr=(room-cost)/(risk+cost);
   const acceptable=stop>0&&target>0&&risk>0&&room/price>=.003&&rr>=1.5&&
    risk/price+.005+tier.mmr/100<1/lever;
   const waitReason=opposingBreak4h?'Bevestigde 4u-uitbraak tegen deze richting.'
    :context4h==='tegenrichting'?'De laatst gesloten 4u-candle beweegt tegen het signaal in.'
    :!reaction?'Wacht tot een gesloten 15m-candle het limietniveau raakt en aan de uitbraakzijde sluit.'
+   :stopTooTight?'Stopafstand '+(100*risk/price).toFixed(2)+'% is maximaal de kostenraming '+(100*ROUND_TRIP_COST_RATE).toFixed(2)+'%. Setup blijft in bewaking.'
    :!acceptable?'Onvoldoende koersruimte of marge bij het doorbroken niveau.'
    :distance<=0?'Koers op of voorbij het limietniveau.'
    :distance>maxDistance?'Koers te ver van het doorbroken niveau.'
    :'';
   const rank=50+10*Number(reaction)+5*Number(context4h==='meewerkend')+5*Number(trend(frames[3][2],d));
-  return {price:String(price),stop,target,rr,lever,notional,mmr:tier.mmr,sourceTf:'15m',
+  return {price:String(price),stop,target,rr,grossRR,lever,notional,mmr:tier.mmr,sourceTf:'15m',
    score:rank,rank,reaction,planned:!reaction,wait:Boolean(waitReason),waitReason,brief,maxDistance,
    levels:[{v:price,label:'Instap'},{v:target,label:'Doel'},{v:stop,label:'Invalidatie'}]};
  }
@@ -240,7 +255,7 @@ function breakoutEntry(sym,d,last,frames,notional,lever){
 function safeEntry(sym,d,last,frames){
  return breakoutEntry(sym,d,last,frames,scanNotional(),20)??{wait:true,waitReason:'Wacht op een gesloten 15m-breakout'};
 }
-async function inspect(sym){const [a,b,h,j]=await Promise.all([frame(sym,300),frame(sym,900),frame(sym,14400),frame(sym,86400)]);const m=metrics(a),n=metrics(b),H=metrics(h),D=metrics(j),last=await fetchLastPrice(sym);const out=[];for(const [c,x,y,tf] of [[b,n,m,'15m']])for(const d of [1,-1]){const z=assess(x,H,D,y,d,c,[['5m',a,m],['15m',b,n],['4H',h,H],['1D',j,D]]);if(z)out.push({...z,sym,tf,d,last,c,hOk:trend(H,d),dayOk:trend(D,d),entry:safeEntry(sym,d,last,[['5m',a,m],['15m',b,n],['4H',h,H],['1D',j,D]]),at:Date.now(),other:trend(y,d)});}for(const q of out){if(q.entry.price){q.score=q.entry.score;q.chartTf=q.entry.sourceTf;q.chartCandles=({'1D':j,'4H':h,'15m':b,'5m':a})[q.chartTf]||a;}if(q.entry.price&&!q.entry.wait)q.watch=false;if(!q.entry.price||q.entry.wait){if(q.entry.waitReason){hit(q.entry.waitReason);}q.watch=true; }}const plan=out.filter(q=>q.entry.price).sort((a,b)=>Number(!b.watch)-Number(!a.watch)||(b.entry.rank??b.score)-(a.entry.rank??a.score)||b.ratio-a.ratio)[0];
+async function inspect(sym){const [a,b,h,j]=await Promise.all([frame(sym,300,'5m'),frame(sym,900,'15m'),frame(sym,14400,'4u'),frame(sym,86400,'1d',22).catch(error=>{hit(error.message);return [];})]);const m=metrics(a),n=metrics(b),H=metrics(h),D=metrics(j),last=await fetchLastPrice(sym).catch(error=>{throw Error('Ticker: '+error.message);});const out=[];for(const [c,x,y,tf] of [[b,n,m,'15m']])for(const d of [1,-1]){const z=assess(x,H,D,y,d,c,[['5m',a,m],['15m',b,n],['4H',h,H],['1D',j,D]]);if(z)out.push({...z,sym,tf,d,last,c,hOk:trend(H,d),dayOk:trend(D,d),entry:safeEntry(sym,d,last,[['5m',a,m],['15m',b,n],['4H',h,H],['1D',j,D]]),at:Date.now(),other:trend(y,d)});}for(const q of out){if(q.entry.price){q.score=q.entry.score;q.chartTf=q.entry.sourceTf;q.chartCandles=({'1D':j,'4H':h,'15m':b,'5m':a})[q.chartTf]||a;}if(q.entry.price&&!q.entry.wait)q.watch=false;if(!q.entry.price||q.entry.wait){if(q.entry.waitReason){hit(q.entry.waitReason);}q.watch=true; }}const plan=out.filter(q=>q.entry.price).sort((a,b)=>Number(!b.watch)-Number(!a.watch)||(b.entry.rank??b.score)-(a.entry.rank??a.score)||b.ratio-a.ratio)[0];
  if(plan)return plan;
  return observeMarket(out,n,H,D);
 }
@@ -277,14 +292,18 @@ if(watchCheck){
  check.textContent=checks.join(' · ');
  entry.append(check);
 }
-const timing=document.createElement('small');timing.textContent=x.entry.reaction?'15m-candle raakte het niveau en sloot aan de uitbraakzijde. Limiet geldt bij een nieuwe terugtest.':'Vooraf geplande zone; nog onbevestigd; wacht op een gesloten 15m-terugtest.';if(x.entry.trigger&&!x.watch){timing.textContent='Trigger '+x.entry.trigger+' · limiet '+x.entry.price+' · '+(x.d===1?'Buy stop-limit':'Sell stop-limit');entry.append(timing);}else if(!x.watch){if(x.entry.planned)timing.textContent=x.d===1?'Geplande kooplimiet op steun onder de actuele koers.':'Geplande verkooplimiet op weerstand boven de actuele koers.';entry.append(timing);}if(!x.watch&&x.entry.target){const extra=document.createElement("small");extra.textContent="Koersruimte zonder hefboom "+(100*x.d*(x.entry.target-Number(x.entry.price))/Number(x.entry.price)).toFixed(2)+"% · Doel "+x.entry.target+" · Stop-loss "+x.entry.stop+" · R:R 1:"+x.entry.rr.toFixed(2);entry.append(extra);
+const timing=document.createElement('small');timing.textContent=x.entry.reaction?'15m-candle raakte het niveau en sloot aan de uitbraakzijde. Limiet geldt bij een nieuwe terugtest.':'Vooraf geplande zone; nog onbevestigd; wacht op een gesloten 15m-terugtest.';if(x.entry.trigger&&!x.watch){timing.textContent='Trigger '+x.entry.trigger+' · limiet '+x.entry.price+' · '+(x.d===1?'Buy stop-limit':'Sell stop-limit');entry.append(timing);}else if(!x.watch){if(x.entry.planned)timing.textContent=x.d===1?'Geplande kooplimiet op steun onder de actuele koers.':'Geplande verkooplimiet op weerstand boven de actuele koers.';entry.append(timing);}if(Number.isFinite(x.entry.target)&&Number.isFinite(x.entry.grossRR)&&x.entry.grossRR>0){const extra=document.createElement("small");extra.textContent="Koersruimte zonder hefboom "+(100*x.d*(x.entry.target-Number(x.entry.price))/Number(x.entry.price)).toFixed(2)+"% · Doel "+x.entry.target+" · Stop-loss "+x.entry.stop+" · Stopafstand "+(100*Math.abs(Number(x.entry.price)-x.entry.stop)/Number(x.entry.price)).toFixed(2)+"% · Bruto R:R 1:"+x.entry.grossRR.toFixed(2)+(x.entry.rr>0?" · Netto R:R 1:"+x.entry.rr.toFixed(2):" · Netto R:R ≤ 0");entry.append(extra);
+ const costs=document.createElement('small');
+ costs.textContent='Kostenraming voor in- en uitstap '+(100*ROUND_TRIP_COST_RATE).toFixed(2)+'% · Spread, slippage en funding buiten de berekening.';
+ entry.append(costs);
+if(!x.watch){
 const defensive=document.createElement('small');
 const plan=x.entry.defensive;
 defensive.textContent=plan
  ?(plan.trigger?'Defensieve stop-limit · trigger '+plan.trigger+' · limiet ':'Defensieve limiet ')+plan.price+' · Stop-loss '+x.entry.stop+' · Doel '+x.entry.target+' · netto R:R 1:'+plan.rr.toFixed(2)
  :'Geen defensieve instap met netto R:R ≥ 2,00.';
 if(plan)entry.append(defensive);
-const lev=document.createElement("small");lev.textContent="Indicatieve hefboom (laagste passend): "+x.entry.lever+"x · "+("Positiewaarde ≤ "+x.entry.notional+" USDT · MMR "+x.entry.mmr+"%")+" · liquidatie op Phemex controleren vóór order";entry.append(lev);}if(!x.watch&&x.entry?.detail){const why=document.createElement('small');why.textContent=x.entry.detail;det.append(why);}det.append(p);a.append(line,entry,det);return a;}
+const lev=document.createElement("small");lev.textContent="Indicatieve hefboom (laagste passend): "+x.entry.lever+"x · "+("Positiewaarde ≤ "+x.entry.notional+" USDT · MMR "+x.entry.mmr+"%")+" · liquidatie op Phemex controleren vóór order";entry.append(lev);}}if(!x.watch&&x.entry?.detail){const why=document.createElement('small');why.textContent=x.entry.detail;det.append(why);}det.append(p);a.append(line,entry,det);return a;}
 
 function renderCards(container,items,emptyMessage){
  const opened=new Set([...container.querySelectorAll('article')]
@@ -300,10 +319,48 @@ function renderCards(container,items,emptyMessage){
 function isApprovedOrder(item,now=Date.now()){
  return !item.watch&&!item.entry?.wait&&Number(item.entry?.price)>0&&item.entry.notional===scanNotional()&&now-item.at<=300000;
 }
+let scanState='idle';
+
+function approvedOrders(results,now=Date.now()){
+ return results.filter(item=>isApprovedOrder(item,now))
+  .sort((a,b)=>(b.entry.rank??b.score)-(a.entry.rank??a.score)||b.ratio-a.ratio);
+}
+
+function adviceFor(orders,state){
+ const best=orders.find(item=>item.entry.reaction&&Number(item.entry.stop)>0);
+ if(best){
+  const side=best.d===1?'LONG':'SHORT';
+  return [
+   (best.d===1?'Kooplimiet':'Verkooplimiet')+' · '+best.sym+' '+side,
+   'Limiet '+best.entry.price+' USDT · Stop-loss '+best.entry.stop+' USDT',
+   'Gesloten 15m-candle bevestigde de terugtest. De gesloten 4u-candle geeft geen tegengesteld signaal.'
+  ];
+ }
+ const reasons={
+  scanning:'Scan loopt. Wacht op een bevestigde terugtest.',
+  incomplete:'Scan onvolledig. Vernieuw de scan om de ontbrekende coins opnieuw te controleren.',
+  stopped:'Scan gestopt. Vernieuw de scan voor actueel advies.',
+  failed:'Scan mislukt. Vernieuw de scan.',
+  complete:'Er is momenteel geen geldig signaal met een bevestigde terugtest.'
+ };
+ return ['Plaats nu geen order',reasons[state]??'Start de scan voor actueel advies.'];
+}
+
+function renderAdvice(orders){
+ const container=el('advice');
+ const lines=adviceFor(orders,scanState);
+ if([...container.children].map(node=>node.textContent).join('\n')===lines.join('\n'))return;
+ container.replaceChildren(...lines.map((line,index)=>{
+  const node=document.createElement(index===0?'strong':'small');
+  node.textContent=line;
+  return node;
+ }));
+}
+
 function renderSignals(results){
  const now=Date.now();
- const orders=results.filter(item=>isApprovedOrder(item,now))
-  .sort((a,b)=>(b.entry.rank??b.score)-(a.entry.rank??a.score)||b.ratio-a.ratio);
+ const orders=approvedOrders(results,now);
+ renderAdvice(orders);
  for(const [id,side,d] of [['long','LONG',1],['short','SHORT',-1]]){
   const message=running?'Scan loopt · nog geen '+side+'-limietorder.':'Geen geldige '+side+'-limietorder.';
   renderCards(el(id),orders.filter(x=>x.d===d).slice(0,5),message);
@@ -316,7 +373,8 @@ function renderSignals(results){
 
 
 }
-let running=false,cancel=false,monitorBusy=false,tracked=new Map(),confirmed=new Map(),monitorOn=false;el('scan').onclick=async()=>{if(testing)return;if(running){cancel=true;return;}monitorOn=false;el('status').textContent='Scan starten…';if(monitorBusy){el('status').textContent='Lopende bewaking afronden…';while(monitorBusy)await sleep(100);if(running)return;}tracked.clear();confirmed.clear();running=true;cancel=false;for(const k of Object.keys(diagnostics))delete diagnostics[k];el('diag').textContent='';el('scan').textContent='Stop scan';renderSignals([]);let count=0,errors=0,results=[],issues=[],expired=0;el('errorsBox').hidden=true;el('errorsList').textContent='';try{const j=await getJson(API+'/public/products');cacheContractLimits(j.data);const all=activePerpetuals(j.data).filter(s=>contractLimit(s)?.max>=20);if(!all.length)throw Error('Geen geschikte contracten');el('status').textContent='0/'+all.length+' · koersdata ophalen';el('progress').max=all.length;el('progress').value=0;let i=0;await Promise.all(Array.from({length:2},async()=>{while(!cancel&&i<all.length){const sym=all[i++];try{const x=await inspect(sym);if(x){results.push(x);tracked.set(sym,x);if(!x.watch&&x.entry?.price&&!x.entry.wait)confirmed.set(sym,x);renderSignals(results);}}catch(e){errors++;issues.push(sym+': '+e.message);el('errorsBox').hidden=false;el('errorsList').textContent=issues.join('\n');}count++;el('progress').value=count;el('status').textContent=count+'/'+all.length+' · '+errors+' zonder data';await new Promise(r=>setTimeout(r,300));}}));expired=results.filter(x=>Date.now()-x.at>300000).length;running=false;renderSignals(results);el('status').textContent=(cancel?'Gestopt':'Afgerond')+' · '+count+'/'+all.length+' · '+errors+' zonder data · '+(count-errors)+' beoordeeld · '+results.filter(q=>isApprovedOrder(q)).length+' goedgekeurd · '+expired+' verlopen tijdens scan · verlopen kandidaten worden opnieuw gecontroleerd in bewaking';}catch(e){el('status').textContent='Scan mislukt: '+e.message;}finally{running=false;monitorOn=!cancel;el("monitor").textContent=monitorOn?tracked.size+" coins in automatische bewaking (app open)":"Bewaking gestopt";el('scan').textContent='↻ Scan vernieuwen';if(monitorOn)monitor();}};
+let running=false,cancel=false,monitorBusy=false,tracked=new Map(),confirmed=new Map(),monitorOn=false;el('scan').onclick=async()=>{if(testing)return;if(running){cancel=true;return;}monitorOn=false;el('status').textContent='Scan starten…';if(monitorBusy){el('status').textContent='Lopende bewaking afronden…';while(monitorBusy)await sleep(100);if(running)return;}tracked.clear();confirmed.clear();running=true;scanState='scanning';cancel=false;for(const k of Object.keys(diagnostics))delete diagnostics[k];el('diag').textContent='';el('scan').textContent='Stop scan';renderSignals([]);let count=0,errors=0,results=[],issues=[],expired=0;el('errorsBox').hidden=true;el('errorsList').textContent='';try{const j=await getJson(API+'/public/products');cacheContractLimits(j.data);const all=activePerpetuals(j.data).filter(s=>contractLimit(s)?.max>=20);if(!all.length)throw Error('Geen geschikte contracten');el('status').textContent='0/'+all.length+' · koersdata ophalen';el('progress').max=all.length;el('progress').value=0;let i=0;await Promise.all(Array.from({length:2},async()=>{while(!cancel&&i<all.length){const sym=all[i++];try{const x=await inspect(sym);if(x){results.push(x);tracked.set(sym,x);if(!x.watch&&x.entry?.price&&!x.entry.wait)confirmed.set(sym,x);renderSignals(results);}}catch(e){errors++;issues.push(sym+': '+e.message);if(el('errorsBox').hidden)el('errorsBox').open=true;el('errorsBox').hidden=false;el('errorsList').textContent=issues.join('\n');}count++;el('progress').value=count;el('status').textContent=count+'/'+all.length+' · '+errors+' zonder data';await new Promise(r=>setTimeout(r,300));}}));expired=results.filter(x=>Date.now()-x.at>300000).length;running=false;scanState=cancel?'stopped':errors?'incomplete':'complete';renderSignals(results);el('status').textContent=(cancel?'Gestopt':errors?'Scan onvolledig':'Afgerond')+' · '+count+'/'+all.length+' · '+errors+' zonder data · '+(count-errors)+' beoordeeld · '+results.filter(q=>isApprovedOrder(q)).length+' goedgekeurd · '+expired+' verlopen tijdens scan · verlopen kandidaten worden opnieuw gecontroleerd in bewaking';}catch(e){scanState='failed';renderSignals(results);el('status').textContent='Scan mislukt: '+e.message;}finally{running=false;monitorOn=!cancel;el("monitor").textContent=monitorOn?tracked.size+" coins in automatische bewaking (app open)":"Bewaking gestopt";el('scan').textContent='↻ Scan vernieuwen';if(monitorOn)monitor();}};
+setInterval(()=>renderAdvice(approvedOrders([...tracked.values()])),1000);
 el('notional').addEventListener('input',()=>renderSignals([...tracked.values()]));
 setInterval(()=>{{for(const id of ['long','short'])for(const a of el(id).querySelectorAll('article')){if(!a.dataset.created)a.dataset.created=Date.now();if(!running&&Date.now()-Number(a.dataset.created)>300000){a.remove();if(!el(id).querySelector('article'))el(id).textContent='Signalen verlopen. Vernieuw de scan.';}} }},10000);
 
@@ -324,5 +382,5 @@ async function monitor(){if(testing||!monitorOn||running||monitorBusy||document.
 setInterval(monitor,30000);setInterval(()=>{if(monitorOn&&!running&&!monitorBusy&&!testing&&!document.hidden)el('scan').click();},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)monitor();});
 
 async function historical(sym,res,start,end){const map=new Map();for(let a=start;a<end;a+=180*res){const b=Math.min(end,a+180*res);const j=await getJson(API+'/exchange/public/md/v2/kline/list?symbol='+encodeURIComponent(sym)+'&resolution='+res+'&from='+a+'&to='+b);for(const c of parseCandles(j,1))if(c.time>=start&&c.time+res<=end)map.set(c.time,c);}return [...map.values()].sort((a,b)=>a.time-b.time);}
-let testing=false;el('btRun').onclick=async()=>{const btn=el('btRun'),out=el('btOut');if(running||monitorBusy){out.textContent='Wacht tot scan/bewaking klaar is';return;}testing=true;btn.disabled=true;try{const sym=el('btSym').value.trim().toUpperCase(),start=Date.parse(el('btDate').value)/1000,end=Math.min(start+86400*Number(el('btDays').value),Math.floor(Date.now()/1000/300)*300);if(!/^[A-Z0-9]+USDT$/.test(sym)||!(end>=start+86400))throw Error('Kies een geldige historische datum en contract');out.textContent='Historische candles ophalen…';const products=await getJson(API+'/public/products');cacheContractLimits(products.data);if(!(contractLimit(sym)?.max>=20))throw Error('Contract niet geschikt volgens huidige metadata');const specs=[['5m',300],['15m',900],['4H',14400],['1D',86400]];const data=await Promise.all(specs.map(async ([tf,r])=>[tf,r,await historical(sym,r,Math.floor(start/r)*r-200*r,end)]));const base=data[0][2];let signals=0,filled=0,wins=0,losses=0,unfilled=0,open=0,ambiguous=0,net=0,log=[],busyUntil=0;for(const bar of base){const t=bar.time+300;if(t<start||t>=end||t<busyUntil)continue;const frames=data.map(([tf,r,cs])=>{const c=cs.filter(k=>k.time+r<=t).slice(-200);return [tf,c,c.length>=70?metrics(c):null]});if(frames.some(f=>!f[2]))continue;let candidates=[];for(const i of [1]){const [tf,c,m]=frames[i];for(const d of [1,-1]){const z=assess(m,frames[2][2],frames[3][2],frames[1-i][2],d,c,frames);if(!z)continue;const e=safeEntry(sym,d,bar.close,frames);if(e.price&&!e.wait)candidates.push({d,e,z,tf});}}if(!candidates.length)continue;const {d,e,tf}=candidates.sort((a,b)=>(b.e.rank??b.z.score)-(a.e.rank??a.z.score))[0];signals++;const price=Number(e.price);let entered=false,result='Niet gevuld',finish=t+86400;for(const k of base.filter(k=>k.time>=t&&k.time<t+7*86400)){if(!entered){if(k.time>=t+86400)break;if(d===1?k.low>price:k.high<price)continue;entered=true;filled++;}const stop=d===1?k.low<=e.stop:k.high>=e.stop,target=d===1?k.high>=e.target:k.low<=e.target;if(stop||target){if(stop&&target)ambiguous++;if(stop){losses++;net+=(d*(e.stop-price)/price-.0015)*100;result='Verlies';}else{wins++;net+=(d*(e.target-price)/price-.0015)*100;result='Doel geraakt';}finish=k.time+300;break;}result='Open / tijdslimiet';finish=k.time+300;}if(!entered)unfilled++;else if(result==='Open / tijdslimiet')open++;busyUntil=finish;log.push(new Date(t*1000).toISOString().slice(11,16)+' '+tf+' '+(d===1?'LONG':'SHORT')+' '+price+' → '+result); }out.textContent=['Signalen: '+signals,'Gevuld: '+filled,'Niet gevuld: '+unfilled,'Doel geraakt: '+wins,'Verlies: '+losses,'Open/tijdslimiet: '+open,'Dubbele aanraking (stop eerst): '+ambiguous,'Som gesloten rendementen zonder hefboom: '+net.toFixed(2)+'%','',...log,'','Model: limiet 24 uur geldig; maximaal 7 dagen vanaf signaal. Candle-aanraking is geen gegarandeerde fill. Kosten 0,15%; geen funding/slippage. Huidige contractmetadata. Geen toekomstige candles in signaal.'].join('\n');}catch(e){out.textContent='Test mislukt: '+e.message;}finally{testing=false;btn.disabled=false;}};
+let testing=false;el('btRun').onclick=async()=>{const btn=el('btRun'),out=el('btOut');if(running||monitorBusy){out.textContent='Wacht tot scan/bewaking klaar is';return;}testing=true;btn.disabled=true;try{const sym=el('btSym').value.trim().toUpperCase(),start=Date.parse(el('btDate').value)/1000,end=Math.min(start+86400*Number(el('btDays').value),Math.floor(Date.now()/1000/300)*300);if(!/^[A-Z0-9]+USDT$/.test(sym)||!(end>=start+86400))throw Error('Kies een geldige historische datum en contract');out.textContent='Historische candles ophalen…';const products=await getJson(API+'/public/products');cacheContractLimits(products.data);if(!(contractLimit(sym)?.max>=20))throw Error('Contract niet geschikt volgens huidige metadata');const specs=[['5m',300],['15m',900],['4H',14400],['1D',86400]];const data=await Promise.all(specs.map(async ([tf,r])=>[tf,r,await historical(sym,r,Math.floor(start/r)*r-200*r,end)]));const base=data[0][2];let signals=0,filled=0,wins=0,losses=0,unfilled=0,open=0,ambiguous=0,net=0,log=[],busyUntil=0;for(const bar of base){const t=bar.time+300;if(t<start||t>=end||t<busyUntil)continue;const frames=data.map(([tf,r,cs])=>{const c=cs.filter(k=>k.time+r<=t).slice(-200);return [tf,c,c.length>=70?metrics(c):null]});if(frames.slice(0,3).some(f=>!f[2]))continue;if(!frames[3][2]){const daily=frames[3][1];frames[3]=['1D',daily.length>=22?daily:[],metrics(daily.length>=22?daily:[])];}let candidates=[];for(const i of [1]){const [tf,c,m]=frames[i];for(const d of [1,-1]){const z=assess(m,frames[2][2],frames[3][2],frames[1-i][2],d,c,frames);if(!z)continue;const e=safeEntry(sym,d,bar.close,frames);if(e.price&&!e.wait)candidates.push({d,e,z,tf});}}if(!candidates.length)continue;const {d,e,tf}=candidates.sort((a,b)=>(b.e.rank??b.z.score)-(a.e.rank??a.z.score))[0];signals++;const price=Number(e.price);let entered=false,result='Niet gevuld',finish=t+86400;for(const k of base.filter(k=>k.time>=t&&k.time<t+7*86400)){if(!entered){if(k.time>=t+86400)break;if(d===1?k.low>price:k.high<price)continue;entered=true;filled++;}const stop=d===1?k.low<=e.stop:k.high>=e.stop,target=d===1?k.high>=e.target:k.low<=e.target;if(stop||target){if(stop&&target)ambiguous++;if(stop){losses++;net+=(d*(e.stop-price)/price-ROUND_TRIP_COST_RATE)*100;result='Verlies';}else{wins++;net+=(d*(e.target-price)/price-ROUND_TRIP_COST_RATE)*100;result='Doel geraakt';}finish=k.time+300;break;}result='Open / tijdslimiet';finish=k.time+300;}if(!entered)unfilled++;else if(result==='Open / tijdslimiet')open++;busyUntil=finish;log.push(new Date(t*1000).toISOString().slice(11,16)+' '+tf+' '+(d===1?'LONG':'SHORT')+' '+price+' → '+result); }out.textContent=['Signalen: '+signals,'Gevuld: '+filled,'Niet gevuld: '+unfilled,'Doel geraakt: '+wins,'Verlies: '+losses,'Open/tijdslimiet: '+open,'Dubbele aanraking (stop eerst): '+ambiguous,'Som gesloten rendementen zonder hefboom: '+net.toFixed(2)+'%','',...log,'','Model: limiet 24 uur geldig; maximaal 7 dagen vanaf signaal. Candle-aanraking is geen gegarandeerde fill. Kosten 0,15%; geen funding/slippage. Huidige contractmetadata. Geen toekomstige candles in signaal.'].join('\n');}catch(e){out.textContent='Test mislukt: '+e.message;}finally{testing=false;btn.disabled=false;}};
 </script><script src="/push.js" defer></script></html>
